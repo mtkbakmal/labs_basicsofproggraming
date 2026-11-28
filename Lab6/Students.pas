@@ -1,20 +1,5 @@
 program Students;
 
-{ Лабораторная работа № 6. Информационные таблицы.
-  Консольная программа: читает 4 файла-таблицы (по 2 на каждое направление),
-  выполняет задания II.1 - II.4 и записывает результаты в файлы.
-
-  ФОРМАТ ВХОДНЫХ ФАЙЛОВ (UTF-8 или Windows-1251):
-    строка 1:  Направление 02.03.02
-    строка 2:  заголовок столбцов:
-                 "Фамилия  Страна  Место регистрации"   - таблица мест регистрации
-                 "Фамилия  Направление  Год рождения"   - таблица годов рождения
-    далее по одной записи в строке. Поля разделяются знаком табуляции или ';'.
-    Если таких разделителей нет, поля разделяются пробелами (тогда в таблице мест
-    регистрации название места может состоять из нескольких слов, а в таблице
-    годов рождения - код направления из одного слова).
-  Какой файл какая таблица, определяется по заголовку, порядок файлов не важен. }
-
 {$mode objfpc}{$H+}
 
 uses
@@ -37,13 +22,13 @@ type
   end;
 
 var
-  Places: array of TPlaceRow;   // все студенты: фамилия, страна, место регистрации
-  Years: array of TYearRow;     // все студенты: фамилия, направление, год рождения
-  DirList: TStrArray;           // найденные направления подготовки
-  OutDir: string;               // папка для файлов с результатами
+  Places: array of TPlaceRow; // все студенты: фамилия, страна, место регистрации
+  Years: array of TYearRow; // все студенты: фамилия, направление, год рождения
+  DirList: TStrArray; // найденные направления подготовки
+  OutDir: string; // папка для файлов с результатами
   CurrentYear: Integer;
 
-{ ======================= II.1. Косвенное упорядочение ======================= }
+{ II.1. Косвенное упорядочение }
 
 procedure MergeIdx(const Keys: array of string; var Idx, Tmp: array of Integer;
   lo, mid, hi: Integer);
@@ -80,11 +65,6 @@ begin
   MergeIdx(Keys, Idx, Tmp, lo, mid, hi);
 end;
 
-{ Косвенное упорядочение массива строк Keys по возрастанию.
-  Сам массив Keys не изменяется; в Idx записываются номера элементов Keys
-  в порядке возрастания: Keys[Idx[0]] <= Keys[Idx[1]] <= ...
-  Метод слияния (устойчивый). Трудоёмкость O(n log n) сравнений, доп. память O(n);
-  время не зависит от размера записей, так как переставляются только индексы. }
 procedure SortIndirect(const Keys: array of string; var Idx: array of Integer);
 var
   i: Integer;
@@ -120,7 +100,7 @@ begin
   end;
 end;
 
-{ ============================ Ввод таблиц ============================ }
+{ Ввод таблиц }
 
 function IsValidUtf8(const S: string): Boolean;
 var
@@ -202,7 +182,7 @@ begin
     if (i > Length(s)) or (s[i] = #10) then
     begin
       SetLength(Lines, cnt + 1);
-      Lines[cnt] := Trim(Copy(s, start, i - start));   // Trim убирает и #13
+      Lines[cnt] := Trim(Copy(s, start, i - start)); // Trim убирает и #13
       Inc(cnt);
       start := i + 1;
     end;
@@ -321,7 +301,7 @@ begin
     begin
       if (Pos(#9, line) = 0) and (Pos(';', line) = 0) and (Length(F) > 3) then
       begin
-        // разделители - пробелы: фамилия, страна, остальное - место
+        // разделители - пробелы: фамилия, страна
         F[2] := JoinWords(F, 2, High(F));
         SetLength(F, 3);
       end;
@@ -337,7 +317,7 @@ begin
     begin
       if (Pos(#9, line) = 0) and (Pos(';', line) = 0) and (Length(F) > 3) then
       begin
-        // разделители - пробелы: фамилия, направление (слова), год - последнее слово
+        // разделители - пробелы: фамилия, направление, год - последнее слово
         F[1] := JoinWords(F, 1, High(F) - 1);
         F[2] := F[High(F)];
         SetLength(F, 3);
@@ -362,7 +342,7 @@ begin
   Result := True;
 end;
 
-{ ============================ Вывод в файл ============================ }
+{ Вывод в файл }
 
 procedure WriteResult(const FileName, Text: string);
 var
@@ -371,7 +351,7 @@ var
 begin
   fs := TFileStream.Create(FileName, fmCreate);
   try
-    bom := #$EF#$BB#$BF;                   // чтобы Блокнот распознал UTF-8
+    bom := #$EF#$BB#$BF; // чтобы Блокнот распознал UTF-8
     fs.WriteBuffer(bom[1], 3);
     if Length(Text) > 0 then fs.WriteBuffer(Text[1], Length(Text));
   finally
@@ -379,7 +359,7 @@ begin
   end;
 end;
 
-{ ============================== Задания ============================== }
+{ Задания }
 
 function IsRussia(const Country: string): Boolean;
 begin
@@ -421,7 +401,7 @@ begin
     SetLength(groupDirs, 0);
     while (j < n) and (keys[idx[j]] = keys[idx[i]]) do
     begin
-      ok := True;                          // новое ли направление в этой группе
+      ok := True; // новое ли направление в этой группе
       for k := 0 to High(groupDirs) do
         if groupDirs[k] = dirs[idx[j]] then ok := False;
       if ok then
@@ -557,7 +537,7 @@ begin
   Result := Result + 'Трудоёмкость: O(n log n), n - число студентов.' + #13#10;
 end;
 
-{ ================================ main ================================ }
+{ main }
 
 var
   files: array[1..4] of string;
