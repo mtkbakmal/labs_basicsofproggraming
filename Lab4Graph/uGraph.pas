@@ -106,7 +106,7 @@ begin
   xMax := b;
   SetLength(px, n);
   SetLength(py, n);
-  h := (b - a) / (n - 1);           // точки равноудалены друг от друга
+  h := (b - a) / (n - 1); // точки равноудалены друг от друга
   for i := 0 to n - 1 do
   begin
     px[i] := a + i * h;
@@ -126,7 +126,7 @@ begin
     lo := lo - 1;
     hi := hi + 1;
   end;
-  yMin := lo - 0.05 * (hi - lo);    // небольшие поля сверху и снизу
+  yMin := lo - 0.05 * (hi - lo); // небольшие поля сверху и снизу
   yMax := hi + 0.05 * (hi - lo);
 
   ready := True;
@@ -164,7 +164,7 @@ begin
   scrR := pbGraph.Width - 20;
   scrB := pbGraph.Height - 25;
 
-  // положение осей: через ноль, если он в области, иначе по краю
+  // положение осей: через ноль если он в области, если нет то по краю
   if (xMin <= 0) and (xMax >= 0) then axisX := ScreenX(0) else axisX := scrL;
   if (yMin <= 0) and (yMax >= 0) then axisY := ScreenY(0) else axisY := scrB;
 
