@@ -18,7 +18,7 @@ type
   { динамический массив: размер задаётся во время работы (SetLength) }
   TIntArray = array of LongInt;
   { сортировка принимает ОТКРЫТЫЙ массив: подходит и статический, и динамический,
-    и часть массива (Slice); длина определяется функциями Length/High }
+    и часть массива(слайс), длина определяется функциями Length/High }
   TSortProc = procedure(var A: array of LongInt);
 
 var
@@ -84,7 +84,7 @@ begin
   while i2 <= b do begin Y[j] := X[i2]; Inc(i2); Inc(j); end;
 end;
 
-{ рекурсивная сортировка слиянием отрезка; Y это вспомогательный массив }
+{ рекурсивная сортировка слиянием отрезка, Y это вспомогательный массив }
 procedure MergeSortRec(var X, Y: array of LongInt; a, b: LongInt);
 var
   c, i: LongInt;
@@ -234,7 +234,7 @@ begin
 
       if not Ok[s, k] then
       begin
-        // если сортировка сломалась (не прошла проверку)
+        // если сортировка сломалась
         Write('  ошибка  |');
         Continue;
       end;
